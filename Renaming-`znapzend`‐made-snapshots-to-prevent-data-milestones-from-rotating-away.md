@@ -1,6 +1,8 @@
 During the course of system administration you can find it useful to retain certain historic snapshots, consistently named to your liking, perhaps even between the backed-up system and the offline destination storage.
 
-NOTE: Sufficiently old ZFS snapshots which are not eventually trimmed (e.g. automatically as it happens for those managed with a `znapzend` schedule) would over time become the final resting point for data blocks un-referenced from other datasets and snapshots as those get deleted, and would appear to "consume" space as your live system marches on. You may have to remove them eventually, and do it manually.
+NOTE-1: Sufficiently old ZFS snapshots which are not eventually trimmed (e.g. automatically as it happens for those managed with a `znapzend` schedule) would over time become the final resting point for data blocks un-referenced from other datasets and snapshots as those get deleted, and would appear to "consume" space as your live system marches on. You may have to remove them eventually, and do it manually.
+
+NOTE-2: Examples below use the non-default `znapzend` timestamp format, used on author's systems specifically to help tell `znapzend`-made snapshots from others: `org.znapzend:tsformat='znapzend-auto-%Y-%m-%dT%H:%M:%SZ'`
 
 Using some naming pattern other than the one you have configured with `znapzendzetup` can help avoid those snapshots rotating away automatically, as well as being destroyed by a fellow sysadmin as they are frantically trying to free up ZFS pool space by grepping for dates long gone, e.g.: `zfs list -tall -Honame -r rpool/export | grep -E '@znapzend-auto-202[0123]-' | while read Z ; do zfs destroy $Z & done`
 
